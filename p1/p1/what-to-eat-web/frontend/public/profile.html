@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite — Profile</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="site-wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand-row">
+                <div class="logo">🍽️</div>
+                <div class="brand">FreshBite</div>
+            </div>
+
+            <nav class="header-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="delivery.html">Track Orders</a>
+
+                <button class="btn" onclick="window.location='checkout.html'">
+                    🛒
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Profile Banner -->
+    <section class="profile-banner">
+        <div class="container profile-banner-inner">
+            <div class="profile-name">Aditya Kumar Singh</div>
+            <div class="profile-contact">8084186629 · ghanshyam124@gmail.com</div>
+        </div>
+    </section>
+
+    <!-- Main Profile Body -->
+    <section class="profile-body container">
+
+        <!-- Side Menu -->
+        <aside class="profile-side">
+            <nav>
+                <ul>
+                    <li class="active" data-section="orders">Orders</li>
+                    <li data-section="favourites">Favourites</li>
+                    <li data-section="payments">Payments</li>
+                    <li data-section="addresses">Addresses</li>
+                    <li data-section="settings">Settings</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Content Section -->
+        <section class="profile-content" id="profileContent">
+            <h2>Past Orders</h2>
+
+            <div class="orders-list">
+                <div class="order-card">
+                    <div class="order-title">Domino's Pizza</div>
+                    <div class="order-meta">Delivered · ₹299 · 12 Nov 2024</div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-title">Burger King</div>
+                    <div class="order-meta">Delivered · ₹199 · 09 Nov 2024</div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div>© <span id="year"></span> FreshBite</div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        const tabs = document.querySelectorAll(".profile-side ul li");
+        const content = document.getElementById("profileContent");
+
+        const sections = {
+            orders: `
+                <h2>Past Orders</h2>
+                <div class="orders-list">
+                    <div class="order-card">
+                        <div class="order-title">Domino's Pizza</div>
+                        <div class="order-meta">Delivered · ₹299 · 12 Nov 2024</div>
+                    </div>
+                    <div class="order-card">
+                        <div class="order-title">Burger King</div>
+                        <div class="order-meta">Delivered · ₹199 · 09 Nov 2024</div>
+                    </div>
+                </div>
+            `,
+
+            favourites: `
+                <h2>Favourite Items</h2>
+                <p>No favourites added yet.</p>
+            `,
+
+            payments: `
+                <h2>Payment Methods</h2>
+                <p>UPI: aditya@okaxis</p>
+                <p>Card: **** **** **** 5521</p>
+            `,
+
+            addresses: `
+                <h2>Saved Addresses</h2>
+                <p>🏠 Home: Indra Vihar, Talwandi, Kota</p>
+                <p>🏢 Office: Kunhari, Kota</p>
+            `,
+
+            settings: `
+                <h2>Settings</h2>
+                <button class="btn btn--primary">Logout</button>
+            `
+        };
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                document.querySelector(".profile-side ul li.active")?.classList.remove("active");
+                tab.classList.add("active");
+
+                const section = tab.dataset.section;
+                content.innerHTML = sections[section];
+            });
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FreshBite — Online Food Delivery</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="site-wrapper">
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand-row">
+                <div class="logo">🍽️</div>
+                <div class="brand">FreshBite</div>
+            </div>
+
+            <nav class="header-nav">
+                <a href="about.html">About</a>
+                <a href="delivery.html">Track Orders</a>
+
+                <button class="btn" id="cartBtn">
+                    🛒 <span id="cartCount" class="badge">0</span>
+                </button>
+
+                <div class="profile">
+                    <button id="profileBtn" class="btn" aria-haspopup="true" aria-expanded="false">👤</button>
+
+                    <div class="profile-menu visually-hidden" id="profileMenu">
+                        <button type="button" data-open-profile>Profile</button>
+                        <button type="button" data-action="orders">Orders</button>
+                        <button type="button" data-action="logout">Logout</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" aria-label="Main content">
+
+        <section class="hero hero-hero">
+            <div class="hero-inner container">
+
+                <div class="hero-top">
+                    <div class="hero-search">
+                        <div class="location-pill">📍 Indra Vihar, Talwandi, Kota</div>
+
+                        <div class="search-box">
+                            <input id="searchInput" placeholder="Search for restaurant, item or more" />
+                            <button id="searchBtn" class="btn btn--primary">Search</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-cards">
+
+                    <article class="promo-card">
+                        <div class="promo-content">
+                            <h2>FOOD DELIVERY</h2>
+                            <p class="muted">FROM RESTAURANTS</p>
+                            <div class="pill">UPTO 60% OFF</div>
+                            <button class="btn btn--primary">Explore →</button>
+                        </div>
+                        <div class="promo-image">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=60"
+                                 alt="Food delivery banner" loading="lazy" />
+                        </div>
+                    </article>
+
+                    <article class="promo-card">
+                        <div class="promo-content">
+                            <h2>INSTAMART</h2>
+                            <p class="muted">INSTANT GROCERY</p>
+                            <div class="pill">UPTO 60% OFF</div>
+                            <button class="btn btn--primary">Explore →</button>
+                        </div>
+                        <div class="promo-image">
+                            <img src="https://images.unsplash.com/photo-1542831371-d531d36971e6?auto=format&fit=crop&w=600&q=60"
+                                 alt="Instant grocery banner" loading="lazy" />
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="categories">
+            <div class="container">
+                <h2>Categories</h2>
+                <div class="category-list" id="categoryList"></div>
+            </div>
+        </section>
+
+        <section class="restaurants">
+            <div class="container">
+                <h2>Popular Restaurants</h2>
+                <div class="restaurant-grid" id="restaurantGrid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <aside id="cartPanel" class="panel hidden">
+        <h3>Your Cart</h3>
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="cart-footer">
+            <div>Total: <span id="cartTotal">₹0.00</span></div>
+            <a href="/checkout.html" id="checkoutBtn" class="btn btn--primary" style="text-decoration:none;display:block;text-align:center">Checkout</a>
+        </div>
+    </aside>
+
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button id="modalClose" aria-label="Close" class="modal-close">✕</button>
+            <h3 id="modalTitle">Restaurant</h3>
+            <div id="modalMeta" class="meta"></div>
+            <div id="modalMenu" class="menu-scroll" tabindex="0"></div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <section id="profilePage" class="profile-page hidden" aria-hidden="true">
+
+        <div class="profile-banner">
+            <div class="container profile-banner-inner">
+                <div class="profile-name">Aditya Kumar Singh</div>
+                <div class="profile-contact">8084186629 · ghanshyam124@gmail.com</div>
+                <button id="profileClose" class="btn">Close</button>
+            </div>
+        </div>
+
+        <div class="profile-body container">
+            <aside class="profile-side">
+                <nav>
+                    <ul>
+                        <li class="active" data-section="orders">Orders</li>
+                        <li data-section="favourites">Favourites</li>
+                        <li data-section="payments">Payments</li>
+                        <li data-section="addresses">Addresses</li>
+                        <li data-section="settings">Settings</li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <section class="profile-content" id="profileContent">
+                <h2>Past Orders</h2>
+                <div id="ordersList" class="orders-list"></div>
+            </section>
+        </div>
+
+    </section>
+
+    <footer class="site-footer">
+        <div>© <span id="year"></span> FreshBite</div>
+    </footer>
+
+    <script src="js/app.js" type="module"></script>
+</body>
+</html>
+
+
+
+
+

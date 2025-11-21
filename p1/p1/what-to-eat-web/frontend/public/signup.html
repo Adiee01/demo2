@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite — Sign Up</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        /* Signup Page Styling */
+        .auth-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .auth-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .auth-card p {
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .auth-card input:focus {
+            border-color: #ff6b00;
+            outline: none;
+            box-shadow: 0 0 4px rgba(255,107,0,0.4);
+        }
+
+        .auth-card button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        .switch-link {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .switch-link a {
+            color: #ff6b00;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="site-wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand-row">
+                <div class="logo">🍽️</div>
+                <div class="brand">FreshBite</div>
+            </div>
+
+            <nav class="header-nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="delivery.html">Track Orders</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Signup Form -->
+    <main class="auth-wrapper">
+        <div class="auth-card">
+
+            <h2>Create Account</h2>
+            <p>Join FreshBite and start ordering your favourite meals!</p>
+
+            <form id="signupForm">
+
+                <input type="text" id="name" placeholder="Full Name" required />
+
+                <input type="email" id="email" placeholder="Email Address" required />
+
+                <input type="tel" id="phone" placeholder="Phone Number" required />
+
+                <input type="password" id="password" placeholder="Create Password" required />
+
+                <button type="submit" class="btn btn--primary">Sign Up</button>
+            </form>
+
+            <div class="switch-link">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div>© <span id="year"></span> FreshBite</div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Temporary signup handler
+        document.getElementById("signupForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            alert("Account created successfully!");
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+</html>

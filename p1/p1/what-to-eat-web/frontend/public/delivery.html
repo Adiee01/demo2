@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Track Orders — FreshBite</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+        .delivery-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 18px;
+        }
+
+        .delivery-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .delivery-header h1 {
+            font-size: 2rem;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+
+        .delivery-header p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .order-card {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 36px rgba(12, 18, 30, 0.06);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 16px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .order-info h3 {
+            margin: 0 0 6px;
+            font-size: 1.1rem;
+        }
+
+        .order-meta {
+            color: #666;
+            font-size: 0.9rem;
+            display: flex;
+            gap: 12px;
+        }
+
+        .order-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #fff7e6;
+            color: #b8860b;
+        }
+
+        .status-confirmed {
+            background: #e6f7ff;
+            color: #1890d9;
+        }
+
+        .status-preparing {
+            background: #fff1f0;
+            color: #d32f2f;
+        }
+
+        .status-on-way {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+
+        .status-delivered {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+
+        .tracking-timeline {
+            margin: 20px 0;
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .timeline-step {
+            position: relative;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+        }
+
+        .timeline-step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            border: 2px solid #fff;
+        }
+
+        .timeline-step.active::before {
+            background: var(--brand);
+            box-shadow: 0 0 0 4px rgba(255, 122, 69, 0.1);
+        }
+
+        .timeline-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 24px;
+            width: 2px;
+            height: calc(100% - 24px);
+            background: #f0f0f0;
+        }
+
+        .timeline-step.active:not(:last-child)::after {
+            background: var(--brand);
+        }
+
+        .timeline-label {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .timeline-time {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .order-items {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 16px 0;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.9rem;
+        }
+
+        .delivery-details {
+            margin: 16px 0;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .delivery-details strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state img {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 16px;
+            opacity: 0.6;
+        }
+
+        .empty-state h2 {
+            font-size: 1.4rem;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+
+        .empty-state p {
+            margin: 0 0 16px;
+        }
+
+        .empty-state .btn {
+            margin-top: 16px;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            color: var(--brand);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--brand);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @media (max-width: 720px) {
+            .order-header {
+                flex-direction: column;
+            }
+
+            .delivery-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="site-wrapper">
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand-row">
+                <div class="logo">🍽️</div>
+                <div class="brand">FreshBite</div>
+            </div>
+
+            <nav class="header-nav">
+                <a href="/">Home</a>
+                <a href="/delivery.html" style="color: var(--brand); font-weight: 600;">Delivery</a>
+                <a href="/about.html">About</a>
+                <div class="profile">
+                    <button id="profileBtn" class="btn" aria-haspopup="true" aria-expanded="false">👤</button>
+                    <div class="profile-menu visually-hidden" id="profileMenu">
+                        <button type="button" data-open-profile>Profile</button>
+                        <button type="button" data-action="orders">Orders</button>
+                        <button type="button" data-action="logout">Logout</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="delivery-container">
+        <div class="delivery-header">
+            <h1>Track Your Orders</h1>
+            <p>Real-time delivery updates and order tracking</p>
+        </div>
+
+        <div id="ordersContainer"></div>
+    </main>
+
+    <footer class="site-footer">
+        <div>© <span id="year"></span> FreshBite</div>
+    </footer>
+
+    <script src="js/app.js" type="module"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const ordersContainer = document.getElementById('ordersContainer');
+        const API_BASE = 'http://localhost:3000';
+
+        // Get user from localStorage
+        const user = JSON.parse(localStorage.getItem('freshbite_user') || 'null');
+        if (!user) {
+            window.location.href = '/login.html';
+        }
+
+        // Fetch and display orders
+        async function loadOrders() {
+            try {
+                const res = await fetch(`${API_BASE}/api/orders`, {
+                    credentials: 'include'
+                });
+
+                if (!res.ok) {
+                    if (res.status === 401) window.location.href = '/login.html';
+                    throw new Error('Failed to load orders');
+                }
+
+                const body = await res.json();
+                const orders = body.orders || [];
+
+                if (!orders.length) {
+                    ordersContainer.innerHTML = `
+                        <div class="empty-state">
+                            <h2>No Orders Yet</h2>
+                            <p>You haven't placed any orders. Start ordering from FreshBite today!</p>
+                            <a href="/" class="btn btn--primary">Browse Restaurants</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                ordersContainer.innerHTML = orders.map(order => renderOrderCard(order)).join('');
+            } catch (err) {
+                console.error('Error loading orders:', err);
+                ordersContainer.innerHTML = '<div style="text-align:center;color:#666">Failed to load orders. Please try again.</div>';
+            }
+        }
+
+        function renderOrderCard(order) {
+            const statuses = ['pending', 'confirmed', 'preparing', 'on-way', 'delivered'];
+            const currentStatusIndex = statuses.indexOf(order.status || 'pending');
+
+            return `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-info">
+                            <h3>${order.restaurant || 'Restaurant'}</h3>
+                            <div class="order-meta">
+                                <span>Order #${order._id?.substring(0, 8) || order.id}</span>
+                                <span>${new Date(order.createdAt).toLocaleDateString()}</span>
+                            </div>
+                        </div>
+                        <span class="order-status status-${order.status || 'pending'}">
+                            ${(order.status || 'pending').toUpperCase().replace('-', ' ')}
+                        </span>
+                    </div>
+
+                    <div class="tracking-timeline">
+                        ${statuses.map((status, idx) => `
+                            <div class="timeline-step ${idx <= currentStatusIndex ? 'active' : ''}">
+                                <div class="timeline-label">${status.charAt(0).toUpperCase() + status.slice(1).replace('-', ' ')}</div>
+                                <div class="timeline-time">${getStatusTime(status, order)}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="order-items">
+                        ${(order.items || []).map(item => `
+                            <div class="item-row">
+                                <span>${item.name} x ${item.qty}</span>
+                                <span>₹${((item.price || 0) * (item.qty || 1)).toFixed(2)}</span>
+                            </div>
+                        `).join('')}
+                        <div style="border-top:1px solid #e0e0e0; margin-top:8px; padding-top:8px; font-weight:600;">
+                            <div class="item-row">
+                                <span>Total</span>
+                                <span>₹${(order.total || 0).toFixed(2)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${order.status === 'on-way' ? `
+                        <div class="delivery-details">
+                            <strong>🚴 Delivery Agent</strong>
+                            <div>Arriving in ~${order.eta || 20} minutes</div>
+                            <div style="font-size:0.8rem;color:#999;margin-top:4px">Agent: ${order.deliveryAgent || 'Assigned'}</div>
+                        </div>
+                    ` : ''}
+
+                    ${order.status === 'delivered' ? `
+                        <div class="delivery-details" style="background:#f0fdf4;border-left:4px solid var(--success)">
+                            <strong>✓ Delivered</strong>
+                            <div>Delivered on ${new Date(order.deliveredAt || order.createdAt).toLocaleDateString()}</div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function getStatusTime(status, order) {
+            const statuses = ['pending', 'confirmed', 'preparing', 'on-way', 'delivered'];
+            const idx = statuses.indexOf(status);
+            const orderTime = new Date(order.createdAt);
+            const timeOffsets = [0, 5, 15, 35, 50]; // minutes
+
+            if (idx <= statuses.indexOf(order.status || 'pending')) {
+                const estTime = new Date(orderTime.getTime() + timeOffsets[idx] * 60000);
+                return estTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            return '—';
+        }
+
+        // Profile menu functionality
+        const profileBtn = document.getElementById('profileBtn');
+        const profileMenuEl = document.getElementById('profileMenu');
+        if (profileBtn && profileMenuEl) {
+            profileBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                profileMenuEl.classList.toggle('visually-hidden');
+            });
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.profile')) profileMenuEl.classList.add('visually-hidden');
+            });
+        }
+
+        // Handle profile menu actions
+        document.addEventListener('click', (e) => {
+            const a = e.target.closest('[data-action]');
+            if (!a) return;
+            const act = a.getAttribute('data-action');
+            if (act === 'logout') {
+                e.preventDefault();
+                localStorage.removeItem('freshbite_user');
+                localStorage.removeItem('freshbite_cart');
+                window.location.href = '/login.html';
+            }
+        });
+
+        // Load orders on page load
+        loadOrders();
+
+        // Refresh orders every 10 seconds
+        setInterval(loadOrders, 10000);
+    </script>
+</body>
+</html>

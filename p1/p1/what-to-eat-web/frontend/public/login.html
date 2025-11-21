@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign in — FreshBite</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      .login-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #fbfbfd 0%, #f3f6ff 100%);
+      }
+      .login-card {
+        width: 100%;
+        max-width: 520px;
+        background: #fff;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 20px 50px rgba(12, 18, 40, 0.08);
+      }
+      .login-card h2 {
+        margin: 0 0 8px;
+      }
+      .login-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .login-row input {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #eaeaea;
+      }
+      .login-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="login-page">
+      <div class="login-card container">
+        <h2>Sign in to FreshBite</h2>
+        <p class="muted">Enter your name and email to continue.</p>
+        <div class="login-row">
+          <input
+            id="email"
+            placeholder="Email address"
+            type="email"
+            autocomplete="email"
+          />
+          <input
+            id="password"
+            placeholder="Password"
+            type="password"
+            autocomplete="current-password"
+          />
+        </div>
+        <div class="login-actions">
+          <button id="cancel" class="btn btn--muted">Cancel</button>
+          <button id="submit" class="btn btn--primary">Sign in</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.getElementById("cancel").addEventListener("click", () => {
+        window.location.href = "/";
+      });
+      document.getElementById("submit").addEventListener("click", async () => {
+        const email = (document.getElementById("email") || {}).value.trim();
+        const password =
+          (document.getElementById("password") || {}).value || "";
+        if (!email || !password) {
+          alert("Please enter email and password");
+          return;
+        }
+        try {
+          const res = await fetch("http://localhost:3000/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ email, password }),
+          });
+          const body = await res.json().catch(()=>null);
+          if (!res.ok) return alert(body && body.error ? body.error : "Login failed");
+          // on success redirect to home
+          window.location.href = '/';
+        } catch (err) {
+          alert("Login failed: " + (err && err.message));
+        }
+      });
+
+      // if already signed in, check with server and redirect home
+      (async function () {
+        try {
+          const r = await fetch("http://localhost:3000/api/auth/me", {
+            credentials: "include",
+          });
+          if(r && r.ok){
+            // already signed in, go to home
+            window.location.href = '/';
+          }
+        } catch (e) {
+          console.log(e)
+        }
+      })();
+    </script>
+  </body>
+</html>
